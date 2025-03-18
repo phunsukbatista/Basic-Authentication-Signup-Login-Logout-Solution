@@ -1,0 +1,21 @@
+<!-- src/app/app.component.html -->
+<div class="app-container">
+    <h1>{{ title }}</h1>
+
+    <nav>
+        <ul>
+            <li *ngIf="!authService.isLoggedIn()">
+                <a routerLink="/login">Login</a>
+            </li>
+            <li *ngIf="authService.isLoggedIn()">
+                <a routerLink="/home">Home</a>
+            </li>
+            <li *ngIf="authService.isLoggedIn()">
+                <button (click)="logout()">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Add a router outlet here to render the active route -->
+    <router-outlet></router-outlet>
+</div>
